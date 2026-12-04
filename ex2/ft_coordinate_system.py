@@ -5,7 +5,7 @@ def get_player_pos() -> tuple[float, float, float]:
     while True:
         raw = input("Enter new coordinates as floats in format 'x,y,z': ")
         parts = raw.split(",")
-        if len(parts) != 3:
+        if parts[0] == "" or parts[1] == "" or parts[1] == "":
             print("Invalid syntax")
             continue
 
