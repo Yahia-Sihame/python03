@@ -4,19 +4,20 @@ import math
 def get_player_pos() -> tuple[float, float, float]:
     while True:
         raw = input("Enter new coordinates as floats in format 'x,y,z': ")
-        parts = raw.split(",")
-        if parts[0] == "" or parts[1] == "" or parts[1] == "":
+        try:
+            parts = raw.split(",")
+            x, y, z = parts
+        except ValueError:
             print("Invalid syntax")
             continue
 
         coords: list[float] = []
         valid = True
-        for cord in parts:
-            cleaned = cord.strip()
+        for cord in (x, y, z):
             try:
-                coords.append(float(cleaned))
+                coords.append(float(cord))
             except ValueError as e:
-                print(f"Error on parameter '{cleaned}': {e}")
+                print(f"Error on parameter '{cord}': {e}")
                 valid = False
                 break
 

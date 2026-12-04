@@ -27,10 +27,11 @@ if __name__ == "__main__":
     totale = sum(inventory.values())
     print(f"Total quantity of the {len(inventory)} items: {totale}")
 
-    if items and totale > 0:
-        for key, val in inventory.items():
-            result = round((val * 100) / totale, 1)
-            print(f"Item {key} represents {result}%")
+    if items and totale >= 0:
+        for item in items:
+            result = round(
+                (inventory[item] * 100) / totale, 1) if totale > 0 else 0.0
+            print(f"Item {item} represents {result}%")
 
         most_item = items[0]
         less_item = items[0]

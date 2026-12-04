@@ -16,9 +16,7 @@ if __name__ == "__main__":
     ]
     print(f"Initial list of players: {player_names}")
 
-    all_capitalized: list[str] = [
-        name.capitalize() for name in player_names
-    ]
+    all_capitalized: list[str] = [name.capitalize() for name in player_names]
     print(f"New list with all names capitalized: {all_capitalized}")
 
     capitalized_only: list[str] = [
@@ -39,6 +37,8 @@ if __name__ == "__main__":
     print(f"Score average is {round(average, 2)}")
 
     high_scores: dict[str, int] = {
-        name: val for name, val in score_dict.items() if val > average
+        name: score_dict[name]
+        for name in score_dict
+        if score_dict[name] > average
     }
     print(f"High scores: {high_scores}")
